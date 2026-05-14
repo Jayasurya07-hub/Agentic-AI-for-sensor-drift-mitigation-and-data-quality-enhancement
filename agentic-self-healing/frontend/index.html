@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI | Self-Healing Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Agentic AI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <label>Simulation Control</label>
+                    <div class="control-box">
+                        <label for="datasetSelect">Dataset</label>
+                        <select id="datasetSelect">
+                            <option>Loading...</option>
+                        </select>
+                        <button id="startBtn" class="primary-btn" style="margin-top:10px;">Start System</button>
+                        <button id="stopBtn" class="secondary-btn" disabled>Shutdown</button>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <label>Sensor Pipeline Status</label>
+                    <div class="pipeline-status">
+                        <div class="sensor-pip-item" id="pip-s1">
+                            <span class="status-dot"></span> S1 (Primary)
+                        </div>
+                        <div class="sensor-pip-item" id="pip-s2">
+                            <span class="status-dot"></span> S2 (Backup)
+                        </div>
+                        <div class="sensor-pip-item" id="pip-s3">
+                            <span class="status-dot"></span> S3 (Backup)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <label>Agent Status</label>
+                    <div class="agent-list">
+                        <div class="agent-item active" id="agent-ingestion">
+                            <span class="status-dot"></span> Ingestion
+                        </div>
+                        <div class="agent-item active" id="agent-quality">
+                            <span class="status-dot"></span> Quality Monitor
+                        </div>
+                        <div class="agent-item active" id="agent-drift">
+                            <span class="status-dot"></span> Drift Detector
+                        </div>
+                        <div class="agent-item active" id="agent-root">
+                            <span class="status-dot"></span> Diagnostics
+                        </div>
+                        <div class="agent-item active" id="agent-healing">
+                            <span class="status-dot"></span> Self-Healing
+                        </div>
+                        <div class="agent-item active" id="agent-escalation">
+                            <span class="status-dot"></span> Escalation Agent
+                        </div>
+                        <div class="agent-item active" id="agent-learning">
+                            <span class="status-dot"></span> ML Optimizer
+                        </div>
+                        <hr style="border:0; border-top:1px solid var(--border); margin:8px 0;">
+                        <div id="dataSourceInfo" style="font-size:0.7rem; color:var(--text-muted); padding-left:4px;">
+                            Source: <span id="activeSource">--</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Manufacturing v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Self-Healing Sensor Framework</h1>
+                    <p>Real-time autonomous monitoring & correction</p>
+                </div>
+                <div class="header-right">
+                    <div class="system-status-pill">
+                        <span class="pulse"></span> System Live
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Row -->
+            <section class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Health Score</h3>
+                        <div class="metric-value" id="healthScore">100</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Sensor Value</h3>
+                        <div class="metric-value"><span id="currentValue">--</span><small>units</small></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Agent Uptime</h3>
+                        <div class="metric-value">99.9<small>%</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Panels -->
+            <section class="dashboard-grid">
+                <!-- Chart Area -->
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <h2>Signal Monitoring</h2>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="sensorChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Logs Area -->
+                <div class="panel logs-panel">
+                    <div class="panel-header">
+                        <h2>Event Stream</h2>
+                    </div>
+                    <div id="logs" class="log-viewport">
+                        <!-- Logs will appear here -->
+                        <div class="log-placeholder">System ready. Select a dataset to begin.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

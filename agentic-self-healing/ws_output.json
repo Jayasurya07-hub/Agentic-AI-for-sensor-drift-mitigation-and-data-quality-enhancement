@@ -1,0 +1,16 @@
+{
+  "s1_raw": 47.496603903,
+  "s2_raw": 46.8241605126,
+  "s3_raw": 47.2343355335,
+  "active_sensor": "s1",
+  "original_value": 47.496603903,
+  "status": "ok",
+  "quality_check": {
+    "status": "ok"
+  },
+  "drift_detected": false,
+  "diagnosis": null,
+  "healing": null,
+  "alert": null,
+  "health_score": 100.0
+}
